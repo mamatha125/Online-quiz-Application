@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quiz Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1 id="welcomeText"></h1>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+
+    <h2>Choose Your Quiz</h2>
+    <div class="card-grid">
+      <div class="card" onclick="startQuiz('school')">
+        <h3>School Student</h3>
+        <p>Subjects: Physics, Biology, General Science</p>
+      </div>
+      <div class="card" onclick="startQuiz('inter')">
+        <h3>Intermediate Student</h3>
+        <p>Subjects: Maths 1A & 1B, Physics, Chemistry</p>
+      </div>
+      <div class="card" onclick="startQuiz('btech')">
+        <h3>B.Tech Student</h3>
+        <p>Subjects: Coding, Aptitude, Reasoning</p>
+      </div>
+    </div>
+
+    <div id="quizSection" class="hidden">
+      <h2 id="quizTitle"></h2>
+      <div id="questionBox"></div>
+      <button id="nextBtn" class="btn hidden" onclick="nextQuestion()">Next</button>
+      <button id="restartBtn" class="btn hidden" onclick="restartQuiz()">Restart</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // check login
+    const loggedIn = localStorage.getItem("loggedInUser");
+    if(!loggedIn){
+      window.location.href="login.html";
+    } else {
+      document.getElementById("welcomeText").innerText = "Welcome, " + loggedIn + "!";
+    }
+
+    function logout(){
+      localStorage.removeItem("loggedInUser");
+      window.location.href="login.html";
+    }
+  </script>
+</body>
+</html>
